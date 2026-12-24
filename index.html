@@ -7,18 +7,14 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<div class="topbar">
-  <div class="marquee-track">
-    <span>MOTO HASSAN — Livraison partout au Maroc : 40 DH</span>
-    <span>Pièces Moto Origine &amp; Adaptables • Stock Réel Casablanca • Demi-Gros &amp; Détail</span>
-    <span>MOTO HASSAN — Livraison partout au Maroc : 40 DH</span>
-    <span>Pièces Moto Origine &amp; Adaptables • Stock Réel Casablanca • Demi-Gros &amp; Détail</span>
-  </div>
-</div>
+  <div class="topbar">Moto Hassan — Livraison partout au Maroc : 40 DH</div>
+
   <header class="header">
     <button id="menuBtn" class="icon-btn" type="button" aria-label="Menu">☰</button>
     <a class="brand" href="#">MOTO HASSAN</a>
-    <input id="searchInput" type="search" placeholder="Recherche..." aria-label="Recherche" />
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Recherche..." aria-label="Recherche" />
+    </div>
   </header>
 
   <div id="backdrop" class="backdrop" hidden></div>
@@ -36,54 +32,49 @@
     <a href="#" id="wholesaleLink">Demi-gros / Gros</a>
   </nav>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <span class="hero-tag">Casablanca • COD 40 DH</span>
-        <h1>Pièces &amp; Accessoires Moto</h1>
-        <p>Commande directe sur WhatsApp ou achat rapide sur sélection.</p>
-      </div>
-      <a class="hero-cta" href="#catalog">Voir le catalogue</a>
-    </section>
+  <section class="hero">
+    <div class="hero-pill">MOTO HASSAN • Casablanca</div>
+    <h1>Pièces &amp; Accessoires Moto</h1>
+    <p>Commande directe sur WhatsApp — Réponse rapide et stock vérifié.</p>
+    <a class="hero-cta" href="#catalog">Voir le catalogue</a>
+  </section>
 
-    <section id="catalog" class="grid" aria-live="polite"></section>
+  <main id="catalog" class="catalog-wrap grid"></main>
 
-    <section class="trust-strip">
-      <div><b>Livraison rapide</b><span>24/48h Maroc</span></div>
-      <div><b>Paiement cash</b><span>À la livraison</span></div>
-      <div><b>Qualité</b><span>MOTO HASSAN</span></div>
-    </section>
-  </main>
+  <section class="trust">
+    <div><strong>Livraison rapide</strong><span>24/48h Maroc</span></div>
+    <div><strong>Paiement cash</strong><span>À la livraison</span></div>
+    <div><strong>Qualité</strong><span>MOTO HASSAN</span></div>
+  </section>
 
-  <div id="productModal" class="modal" hidden role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <button id="closeProduct" class="x" type="button" aria-label="Fermer">✕</button>
-      <img id="pmImg" class="pm-main" alt="" />
-      <div id="pmThumbs" class="thumbs"></div>
-      <div class="brand-tag">MOTO HASSAN</div>
-      <h2 id="pmTitle"></h2>
+  <div id="productModal" class="modal" hidden>
+    <div class="modal-card">
+      <button id="closeProduct" class="modal-close" type="button" aria-label="Fermer">✕</button>
+      <img id="pmImg" class="pm-img" alt="" />
+      <div id="pmThumbs" class="pm-thumbs"></div>
+      <h3 id="pmTitle"></h3>
       <div class="price-row">
         <span id="pmPrice" class="price"></span>
         <span id="pmOldPrice" class="old-price"></span>
       </div>
-      <div id="pmActions" class="actions"></div>
+      <div id="pmActions" class="pm-actions"></div>
     </div>
   </div>
 
-  <div id="orderModal" class="modal" hidden role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <button id="closeOrder" class="x" type="button" aria-label="Fermer">✕</button>
-      <h3 id="omTitle">Commander</h3>
-      <form id="orderForm">
-        <input type="hidden" id="omProduct" />
-        <input type="hidden" id="omType" value="retail" />
-        <input type="text" id="omName" placeholder="Nom complet" required />
-        <input type="tel" id="omPhone" placeholder="Téléphone (06...)" required />
-        <input type="text" id="omCity" placeholder="Ville" required />
-        <input type="number" id="omQty" min="1" value="1" required />
-        <button id="omSubmit" type="submit" class="btn-red">Valider la commande</button>
+  <div id="orderModal" class="modal" hidden>
+    <div class="modal-card">
+      <button id="closeOrder" class="modal-close" type="button" aria-label="Fermer">✕</button>
+      <h3 id="omTitle"></h3>
+      <form id="orderForm" class="order-form">
+        <input id="omProduct" type="hidden" />
+        <input id="omType" type="hidden" />
+        <input id="omName" type="text" placeholder="Nom complet" required />
+        <input id="omPhone" type="tel" placeholder="Téléphone / WhatsApp" required />
+        <input id="omCity" type="text" placeholder="Ville" required />
+        <input id="omQty" type="number" min="1" value="1" required />
+        <button id="omSubmit" class="btn-red" type="submit">Envoyer</button>
+        <div id="omStatus" class="om-status"></div>
       </form>
-      <p id="omStatus" class="status"></p>
     </div>
   </div>
 
