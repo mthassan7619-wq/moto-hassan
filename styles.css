@@ -5,7 +5,6 @@
   --line: #e5e7eb;
   --red: #d90429;
   --red-dark: #b00321;
-  --card-bg: #f6f7f9;
 }
 
 * {
@@ -20,34 +19,18 @@ html, body {
   font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 }
 
-/* الشريط الفوقاني المتحرك */
 .topbar {
   background: #111111;
   color: #ffffff;
-  font-size: 12px;
-  font-weight: 600;
-  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 9px 12px;
   white-space: nowrap;
-  padding: 8px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.marquee-track {
-  display: inline-flex;
-  gap: 36px;
-  will-change: transform;
-  animation: motoMarquee 18s linear infinite;
-}
-
-.topbar:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes motoMarquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-/* الهيدر */
 .header {
   position: sticky;
   top: 0;
@@ -56,8 +39,7 @@ html, body {
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
+  background: #ffffff;
   border-bottom: 1px solid var(--line);
 }
 
@@ -66,7 +48,7 @@ html, body {
   height: 40px;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: #ffffff;
   color: var(--ink);
   font-size: 18px;
   cursor: pointer;
@@ -74,6 +56,8 @@ html, body {
 }
 
 .brand {
+  color: var(--ink);
+  text-decoration: none;
   font-weight: 900;
   letter-spacing: 0.4px;
   font-size: 15px;
@@ -96,24 +80,18 @@ html, body {
   outline: none;
 }
 
-.search-wrap input:focus {
-  border-color: var(--ink);
-  background: #fff;
-}
-
-/* الهيرو */
 .hero {
   margin: 14px;
   padding: 20px 18px;
   border-radius: 18px;
-  background: linear-gradient(135deg, #111111 0%, #242424 100%);
-  color: #fff;
+  background: #111111;
+  color: #ffffff;
 }
 
 .hero-pill {
   display: inline-block;
   background: var(--red);
-  color: #fff;
+  color: #ffffff;
   font-size: 11px;
   font-weight: 700;
   padding: 5px 10px;
@@ -123,20 +101,20 @@ html, body {
 
 .hero h1 {
   margin: 0 0 6px;
-  font-size: 24px;
+  font-size: 23px;
   line-height: 1.15;
 }
 
 .hero p {
   margin: 0 0 14px;
   color: #d4d4d8;
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .hero-cta {
   display: inline-block;
-  background: #fff;
-  color: #111;
+  background: #ffffff;
+  color: #111111;
   text-decoration: none;
   font-weight: 800;
   font-size: 13px;
@@ -144,7 +122,6 @@ html, body {
   border-radius: 10px;
 }
 
-/* شبكة المنتجات */
 .catalog-wrap {
   padding: 4px 14px 18px;
 }
@@ -165,11 +142,11 @@ html, body {
 .card {
   border: 1px solid var(--line);
   border-radius: 14px;
-  padding: 12px;
-  background: #fff;
+  padding: 10px;
+  background: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
   cursor: pointer;
 }
 
@@ -177,7 +154,7 @@ html, body {
   position: relative;
   aspect-ratio: 1 / 1;
   border-radius: 10px;
-  background: var(--card-bg);
+  background: #ffffff;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -187,8 +164,8 @@ html, body {
 .card-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: 8px;
+  object-fit: cover;
+  display: block;
 }
 
 .badge {
@@ -196,7 +173,7 @@ html, body {
   top: 8px;
   left: 8px;
   background: var(--red);
-  color: #fff;
+  color: #ffffff;
   font-size: 10px;
   font-weight: 800;
   padding: 4px 8px;
@@ -211,10 +188,10 @@ html, body {
 }
 
 .title {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 800;
   line-height: 1.25;
-  min-height: 35px;
+  min-height: 34px;
 }
 
 .price-row {
@@ -247,7 +224,7 @@ html, body {
   align-items: center;
   width: 100%;
   min-height: 40px;
-  padding: 10px 10px;
+  padding: 9px 10px;
   border-radius: 10px;
   border: 0;
   font-weight: 700;
@@ -259,7 +236,7 @@ html, body {
 
 .btn-red {
   background: var(--red);
-  color: #fff;
+  color: #ffffff;
 }
 
 .btn-red:hover {
@@ -268,7 +245,7 @@ html, body {
 
 .btn-wa {
   background: #111111;
-  color: #fff;
+  color: #ffffff;
 }
 
 .btn-wa:hover {
@@ -282,14 +259,13 @@ html, body {
   color: var(--muted);
 }
 
-/* شريط الثقة */
 .trust {
   margin: 0 14px 20px;
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   text-align: center;
   background: #fafafa;
@@ -297,7 +273,7 @@ html, body {
 
 .trust strong {
   display: block;
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .trust span {
@@ -305,7 +281,6 @@ html, body {
   color: var(--muted);
 }
 
-/* القائمة الجانبية والمودالات */
 .backdrop {
   position: fixed;
   inset: 0;
@@ -319,7 +294,7 @@ html, body {
   left: 0;
   bottom: 0;
   width: min(300px, 84vw);
-  background: #fff;
+  background: #ffffff;
   z-index: 50;
   padding: 16px;
   display: flex;
@@ -354,39 +329,41 @@ html, body {
   align-items: center;
   justify-content: center;
   padding: 14px;
+  background: rgba(0, 0, 0, 0.55);
 }
 
 .modal-card {
   position: relative;
-  width: min(460px, 100%);
-  max-height: 90vh;
+  width: min(390px, 92vw);
+  max-height: 82vh;
   overflow: auto;
-  background: #fff;
+  background: #ffffff;
   border-radius: 16px;
-  padding: 18px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  padding: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
 }
 
 .modal-close {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
   width: 34px;
   height: 34px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: #ffffff;
   cursor: pointer;
   font-size: 16px;
 }
 
 .pm-img {
   width: 100%;
-  max-height: 260px;
+  max-height: 190px;
   object-fit: contain;
-  background: var(--card-bg);
+  background: #f6f7f9;
   border-radius: 12px;
-  padding: 10px;
+  padding: 8px;
+  display: block;
 }
 
 .pm-thumbs {
@@ -396,8 +373,8 @@ html, body {
 }
 
 .pm-thumbs img {
-  width: 58px;
-  height: 58px;
+  width: 54px;
+  height: 54px;
   object-fit: contain;
   border: 1px solid var(--line);
   border-radius: 8px;
