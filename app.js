@@ -17,7 +17,7 @@ const PRODUCTS = [
   },
   {
     id: "p2",
-    name: "Bloque-Disque Alarme LK 303",
+    name: "Gard bou trottinet M1",
     cat: "accessoires",
     price: "Prix sur demande",
     oldPrice: "",
@@ -39,7 +39,7 @@ const PRODUCTS = [
   },
   {
     id: "p4",
-    name: "Carters C50 DOCKER MAT",
+    name: "Vilbrequin SYM PHONY NAKATA GY6-80",
     cat: "accessoires",
     price: "Prix sur demande",
     oldPrice: "",
@@ -50,7 +50,7 @@ const PRODUCTS = [
   },
   {
     id: "p5",
-    name: "Vilebrequin NAKATA NK824",
+    name: "Carters C50 Mat DOCKER",
     cat: "moteur",
     price: "Prix sur demande",
     oldPrice: "",
@@ -61,7 +61,7 @@ const PRODUCTS = [
   },
   {
     id: "p6",
-    name: "Garde-boue arrière avec feu",
+    name: "Culasse c140 NAKATA ",
     cat: "accessoires",
     price: "Prix sur demande",
     oldPrice: "",
