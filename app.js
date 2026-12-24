@@ -1,4 +1,4 @@
-const WA_NUMBER = "212600000000"; // بدّل برقم واتساب المحل
+const WA_NUMBER = "212660540211"; // بدّل برقم واتساب المحل
 const SHEET_WEBHOOK_URL = ""; // حط هنا رابط Apps Script Web App (/exec) ملي تبغي تفعّلو
 
 const FALLBACK_IMG = "https://placehold.co/600x600/f5f6f8/111111?text=MOTO+HASSAN";
