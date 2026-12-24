@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MOTO HASSAN</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="top-bar">Livraison COD Maroc — 40 DH</div>
+
+  <header class="header">
+    <button id="menuBtn" class="icon-btn" type="button" aria-label="Menu">☰</button>
+    <a class="brand" href="#">MOTO HASSAN</a>
+    <input id="searchInput" type="search" placeholder="Recherche..." aria-label="Recherche" />
+  </header>
+
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <nav id="drawer" class="drawer" hidden aria-label="Navigation">
+    <div class="drawer-head">
+      <b>Menu</b>
+      <button id="closeMenu" class="icon-btn" type="button" aria-label="Fermer">✕</button>
+    </div>
+    <a href="#catalog" data-cat="all">Tous les produits</a>
+    <a href="#catalog" data-cat="freinage">Freinage</a>
+    <a href="#catalog" data-cat="moteur">Moteur</a>
+    <a href="#catalog" data-cat="accessoires">Accessoires</a>
+    <hr />
+    <a href="#" id="wholesaleLink">Demi-gros / Gros</a>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="hero-tag">Casablanca • COD 40 DH</span>
+        <h1>Pièces &amp; Accessoires Moto</h1>
+        <p>Commande directe sur WhatsApp ou achat rapide sur sélection.</p>
+      </div>
+      <a class="hero-cta" href="#catalog">Voir le catalogue</a>
+    </section>
+
+    <section id="catalog" class="grid" aria-live="polite"></section>
+
+    <section class="trust-strip">
+      <div><b>Livraison rapide</b><span>24/48h Maroc</span></div>
+      <div><b>Paiement cash</b><span>À la livraison</span></div>
+      <div><b>Qualité</b><span>MOTO HASSAN</span></div>
+    </section>
+  </main>
+
+  <div id="productModal" class="modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button id="closeProduct" class="x" type="button" aria-label="Fermer">✕</button>
+      <img id="pmImg" class="pm-main" alt="" />
+      <div id="pmThumbs" class="thumbs"></div>
+      <div class="brand-tag">MOTO HASSAN</div>
+      <h2 id="pmTitle"></h2>
+      <div class="price-row">
+        <span id="pmPrice" class="price"></span>
+        <span id="pmOldPrice" class="old-price"></span>
+      </div>
+      <div id="pmActions" class="actions"></div>
+    </div>
+  </div>
+
+  <div id="orderModal" class="modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button id="closeOrder" class="x" type="button" aria-label="Fermer">✕</button>
+      <h3 id="omTitle">Commander</h3>
+      <form id="orderForm">
+        <input type="hidden" id="omProduct" />
+        <input type="hidden" id="omType" value="retail" />
+        <input type="text" id="omName" placeholder="Nom complet" required />
+        <input type="tel" id="omPhone" placeholder="Téléphone (06...)" required />
+        <input type="text" id="omCity" placeholder="Ville" required />
+        <input type="number" id="omQty" min="1" value="1" required />
+        <button id="omSubmit" type="submit" class="btn-red">Valider la commande</button>
+      </form>
+      <p id="omStatus" class="status"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
