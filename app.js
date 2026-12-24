@@ -1,5 +1,5 @@
 const WA_NUMBER = "212600000000"; // بدّل برقم واتساب المحل
-const SHEET_WEBHOOK_URL = ""; // حط هنا رابط Apps Script Web App (/exec)
+const SHEET_WEBHOOK_URL = ""; // حط هنا رابط Apps Script Web App (/exec) ملي تبغي تفعّلو
 
 const FALLBACK_IMG = "https://placehold.co/600x600/f5f6f8/111111?text=MOTO+HASSAN";
 
@@ -35,7 +35,7 @@ const PRODUCTS = [
     badge: "",
     img: "images/3.jpeg",
     gallery: ["images/3.jpeg"],
-    mode: "buy_now"
+    mode: "whatsapp"
   },
   {
     id: "p4",
@@ -57,7 +57,7 @@ const PRODUCTS = [
     badge: "",
     img: "images/5.jpeg",
     gallery: ["images/5.jpeg"],
-    mode: "buy_now"
+    mode: "whatsapp"
   },
   {
     id: "p6",
@@ -68,7 +68,7 @@ const PRODUCTS = [
     badge: "",
     img: "images/6.jpeg",
     gallery: ["images/6.jpeg", "images/7.jpeg"],
-    mode: "buy_now"
+    mode: "whatsapp"
   }
 ];
 
@@ -131,7 +131,7 @@ function render() {
   catalogEl.innerHTML = list.map((p) => {
     const cta = p.mode === "buy_now"
       ? `<button class="btn-red" type="button" onclick="openOrder('${p.name.replace(/'/g, "\\'")}', 'retail')">Buy Now</button>`
-      : `<a class="btn-wa" target="_blank" rel="noopener" href="${waLink("Salam MOTO HASSAN, bghit ncommandi: " + p.name)}">Commander sur WhatsApp</a>`;
+      : `<a class="btn-wa" target="_blank" rel="noopener" href="${waLink("Salam MOTO HASSAN, bghit ncommandi mn catalogue: " + p.name)}">Commander WhatsApp</a>`;
 
     return `
       <article class="card" onclick="openProduct('${p.id}')">
@@ -145,7 +145,7 @@ function render() {
           <span class="price">${p.price || "Prix sur demande"}</span>
           ${p.oldPrice ? `<span class="old-price">${p.oldPrice}</span>` : ""}
         </div>
-        <div onclick="event.stopPropagation()">${cta}</div>
+        <div class="card-cta" onclick="event.stopPropagation()">${cta}</div>
       </article>
     `;
   }).join("");
@@ -172,7 +172,7 @@ window.openProduct = (id) => {
   document.getElementById("pmPrice").textContent = p.price || "Prix sur demande";
   document.getElementById("pmOldPrice").textContent = p.oldPrice || "";
 
-  const waBtn = `<a class="btn-wa" target="_blank" rel="noopener" href="${waLink("Salam MOTO HASSAN, bghit ma3loumat 3la: " + p.name)}">Commander sur WhatsApp</a>`;
+  const waBtn = `<a class="btn-wa" target="_blank" rel="noopener" href="${waLink("Salam MOTO HASSAN, bghit ma3loumat 3la: " + p.name)}">Commander WhatsApp</a>`;
   const buyBtn = p.mode === "buy_now"
     ? `<button class="btn-red" type="button" onclick="openOrder('${p.name.replace(/'/g, "\\'")}', 'retail')">Buy Now</button>`
     : "";
