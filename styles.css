@@ -1,391 +1,317 @@
-:root {
-  --bg: #ffffff;
-  --ink: #111111;
-  --muted: #666666;
-  --line: #e5e7eb;
-  --red: #d90429;
-  --red-dark: #b00321;
+const WA_NUMBER = "212660540211";
+const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzKl0I2ptJRfJbYNZ0wDuqdKa4Xw7dFBKZ09k9BFTMCnb9ZdPWeWPMdSGDNwevaLY3P5A/exec";
+const FALLBACK_IMG = "https://placehold.co/600x600/f5f6f8/111111?text=MOTO+HASSAN";
+
+// راجع الصور مع الأسماء قبل إطلاق الإعلانات
+const PRODUCTS = [
+  { id: "p1", name: "Boîte vitesse NK 13D", nameAr: "علبة سرعات NK 13D", cat: "moteur", price: "Prix sur demande", priceNum: 0, img: "images/1.jpeg", gallery: ["images/1.jpeg"] },
+  { id: "p2", name: "Garde-boue arrière avec feu", nameAr: "Garde-boue arrière avec feu", cat: "accessoires", price: "Prix sur demande", priceNum: 0, img: "images/2.jpeg", gallery: ["images/2.jpeg"] },
+  { id: "p3", name: "Culbuteurs JWEB 200CC", nameAr: "روكرات JWEB 200CC", cat: "moteur", price: "Prix sur demande", priceNum: 0, img: "images/3.jpeg", gallery: ["images/3.jpeg"] },
+  { id: "p4", name: "Vilebrequin NAKATA SYM PHONEY", nameAr: "Vilebrequin NAKATA SYM PHONEY", cat: "accessoires", price: "Prix sur demande", priceNum: 0, img: "images/4.jpeg", gallery: ["images/4.jpeg"] },
+  { id: "p5", name: "Carters C50 DOCKER MAT", nameAr: "Carters C50 DOCKER MAT", cat: "moteur", price: "Prix sur demande", priceNum: 0, img: "images/5.jpeg", gallery: ["images/5.jpeg"] },
+  { id: "p6", name: "Culasse C140 NAKATA", nameAr: "Culasse C140 NAKATA", cat: "accessoires", price: "Prix sur demande", priceNum: 0, img: "images/6.jpeg", gallery: ["images/6.jpeg", "images/7.jpeg"] }
+];
+
+const I18N = {
+  fr: {
+    langBtn: "AR", menu: "Menu", allProducts: "Tous les produits",
+    catFreinage: "Freinage", catMoteur: "Moteur", catAccessoires: "Accessoires",
+    wholesale: "Demi-gros / Gros", heroTitle: "Pièces & Accessoires Moto",
+    heroSub: "Ajoutez vos pièces au panier ou commandez directement par formulaire ou WhatsApp.",
+    viewCatalog: "Voir le catalogue", trust1: "Livraison rapide", trust2: "Paiement cash",
+    trust2Sub: "À la livraison", trust3: "Qualité", cart: "Panier",
+    addCart: "Ajouter au panier", orderFormBtn: "Form", orderWaBtn: "WhatsApp",
+    addedToast: "Ajouté au panier", remove: "Retirer", totalPrefix: "Total : ",
+    cartNote: "Prix, disponibilité et livraison à confirmer avec le magasin.",
+    sendWa: "Envoyer la commande sur WhatsApp", emptyCart: "Votre panier est vide.",
+    orderSaved: "Commande enregistrée !", confirmWa: "Confirmer sur WhatsApp",
+    sending: "Envoi en cours...", sendError: "Erreur lors de l'envoi, réessayez."
+  },
+  ar: {
+    langBtn: "FR", menu: "القائمة", allProducts: "جميع المنتجات",
+    catFreinage: "الفرامل", catMoteur: "المحرك", catAccessoires: "الإكسسوارات",
+    wholesale: "نصف جملة / جملة", heroTitle: "قطع غيار وإكسسوارات الدراجات",
+    heroSub: "أضف القطع إلى السلة أو اطلب مباشرة عبر الفورم أو واتساب.",
+    viewCatalog: "تصفح الكتالوج", trust1: "توصيل سريع", trust2: "الدفع عند الاستلام",
+    trust2Sub: "نقداً عند التسليم", trust3: "الجودة", cart: "السلة",
+    addCart: "أضف إلى السلة", orderFormBtn: "فورم", orderWaBtn: "واتساب",
+    addedToast: "تمت الإضافة إلى السلة", remove: "حذف", totalPrefix: "المجموع : ",
+    cartNote: "الثمن والتوفر والتوصيل يتم تأكيدهما مع المحل.",
+    sendWa: "إرسال الطلب عبر واتساب", emptyCart: "السلة فارغة.",
+    orderSaved: "تم تسجيل طلبك بنجاح !", confirmWa: "تأكيد عبر واتساب",
+    sending: "جاري الإرسال...", sendError: "وقع خطأ أثناء الإرسال، عاود جرب."
+  }
+};
+
+let lang = localStorage.getItem("mh_lang") || "fr";
+let activeCat = "all";
+let searchTerm = "";
+let cart = JSON.parse(localStorage.getItem("mh_cart") || "[]");
+let toastTimer = null;
+
+const waLink = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+const saveCart = () => { localStorage.setItem("mh_cart", JSON.stringify(cart)); updateCartUI(); };
+
+function showToast(msg) {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 1800);
 }
 
-* { box-sizing: border-box; }
-
-html, body {
-  margin: 0;
-  padding: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+function applyLang() {
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  const langBtn = document.getElementById("langBtn");
+  if (langBtn) langBtn.textContent = t.langBtn;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (t[key]) el.textContent = t[key];
+  });
 }
 
-.topbar {
-  background: #111111;
-  color: #ffffff;
-  font-size: 12.5px;
-  font-weight: 700;
-  text-align: center;
-  padding: 9px 12px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+function addToCart(id) {
+  const p = PRODUCTS.find((x) => x.id === id);
+  if (!p) return;
+  const existing = cart.find((x) => x.id === id);
+  if (existing) existing.qty += 1;
+  else cart.push({ id: p.id, qty: 1 });
+  saveCart();
+  showToast(I18N[lang].addedToast);
 }
 
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  background: #ffffff;
-  border-bottom: 1px solid var(--line);
+function changeQty(id, delta) {
+  const item = cart.find((x) => x.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter((x) => x.id !== id);
+  saveCart();
 }
 
-.icon-btn, .back-link {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: #ffffff;
-  color: var(--ink);
-  font-size: 18px;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex: 0 0 auto;
+function updateCartUI() {
+  const t = I18N[lang];
+  const count = cart.reduce((s, x) => s + x.qty, 0);
+  const countEl = document.getElementById("cartCount");
+  if (countEl) countEl.textContent = count;
+
+  const itemsEl = document.getElementById("cartItems");
+  const totalEl = document.getElementById("cartTotal");
+  const waBtn = document.getElementById("cartWaBtn");
+  if (!itemsEl) return;
+
+  if (!cart.length) {
+    itemsEl.innerHTML = `<div class="empty">${t.emptyCart}</div>`;
+    if (totalEl) totalEl.textContent = `${t.totalPrefix}0 DH`;
+    if (waBtn) waBtn.href = waLink("Salam MOTO HASSAN");
+    return;
+  }
+
+  let totalDh = 0;
+  const lines = [];
+  itemsEl.innerHTML = cart.map((item) => {
+    const p = PRODUCTS.find((x) => x.id === item.id);
+    if (!p) return "";
+    const title = lang === "ar" ? p.nameAr : p.name;
+    totalDh += (p.priceNum || 0) * item.qty;
+    lines.push(`- ${title} x${item.qty}`);
+    return `
+      <div class="cart-row">
+        <div>
+          <strong>${title}</strong>
+          <div class="price">${p.price}</div>
+        </div>
+        <div class="cart-qty">
+          <button type="button" onclick="changeQty('${p.id}', -1)">-</button>
+          <span>${item.qty}</span>
+          <button type="button" onclick="changeQty('${p.id}', 1)">+</button>
+          <button type="button" onclick="changeQty('${p.id}', -999)">${t.remove}</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  if (totalEl) totalEl.textContent = `${t.totalPrefix}${totalDh > 0 ? totalDh + " DH" : "Prix sur demande"}`;
+  if (waBtn) waBtn.href = waLink(`Salam MOTO HASSAN, commande panier:\n${lines.join("\n")}`);
 }
 
-.brand {
-  color: #111111;
-  text-decoration: none;
-  font-weight: 900;
-  letter-spacing: 0.3px;
-  font-size: 14.5px;
-  white-space: nowrap;
+function buildActionHtml(p) {
+  const t = I18N[lang];
+  const safeName = p.name.replace(/'/g, "\\'");
+  const formBtn = `<button class="btn-red" type="button" onclick="openOrderModal('${safeName}', 'ads_form')">${t.orderFormBtn}</button>`;
+  const waBtn = `<a class="btn-wa" target="_blank" rel="noopener" href="${waLink(`Salam MOTO HASSAN, bghit: ${p.name}`)}">${t.orderWaBtn}</a>`;
+  const cartBtn = `<button class="btn-cart" type="button" onclick="addToCart('${p.id}')">🛒 ${t.addCart}</button>`;
+  return `${formBtn}${waBtn}${cartBtn}`;
 }
 
-.brand-red { color: var(--red); }
-.spacer { flex: 1; }
+function renderCatalog() {
+  const catalogEl = document.getElementById("catalog");
+  if (!catalogEl) return;
+  const q = searchTerm.trim().toLowerCase();
+  const list = PRODUCTS.filter((p) =>
+    (activeCat === "all" || p.cat === activeCat) &&
+    (!q || p.name.toLowerCase().includes(q) || p.nameAr.includes(q))
+  );
 
-.lang-btn {
-  height: 38px;
-  padding: 0 11px;
-  border-radius: 10px;
-  border: 1px solid var(--ink);
-  background: #111111;
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 12px;
-  cursor: pointer;
-  flex: 0 0 auto;
+  catalogEl.innerHTML = list.map((p) => {
+    const title = lang === "ar" ? p.nameAr : p.name;
+    return `
+      <article class="card">
+        <a class="card-link" href="product.html?id=${p.id}">
+          <div class="card-media">
+            <img class="card-img" src="${p.img}" alt="${title}" onerror="this.src='${FALLBACK_IMG}'" />
+          </div>
+          <div class="brand-tag">MOTO HASSAN</div>
+          <div class="title">${title}</div>
+          <div class="price">${p.price}</div>
+        </a>
+        <div class="card-cta">${buildActionHtml(p)}</div>
+      </article>
+    `;
+  }).join("");
 }
 
-.search-wrap { flex: 1; min-width: 0; }
-.search-wrap input {
-  width: 100%;
-  height: 38px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #f5f6f8;
-  padding: 0 14px;
-  font-size: 16px;
-  outline: none;
+function renderProductPage() {
+  const titleEl = document.getElementById("ppTitle");
+  if (!titleEl) return;
+  const params = new URLSearchParams(location.search);
+  const p = PRODUCTS.find((x) => x.id === params.get("id")) || PRODUCTS[0];
+
+  const mainImg = document.getElementById("ppImg");
+  mainImg.src = p.img;
+  mainImg.onerror = () => { mainImg.src = FALLBACK_IMG; };
+
+  const thumbsEl = document.getElementById("ppThumbs");
+  thumbsEl.innerHTML = (p.gallery || [p.img]).map((src) => `<img src="${src}" onclick="document.getElementById('ppImg').src='${src}'" />`).join("");
+
+  titleEl.textContent = lang === "ar" ? p.nameAr : p.name;
+  document.getElementById("ppPrice").textContent = p.price;
+
+  const actionsEl = document.getElementById("ppActions");
+  if (actionsEl) actionsEl.innerHTML = buildActionHtml(p);
 }
 
-.hero {
-  margin: 14px;
-  padding: 20px 18px;
-  border-radius: 18px;
-  background: #111111;
-  color: #ffffff;
+function openOrderModal(productName, type = "retail") {
+  const modal = document.getElementById("orderModal");
+  const form = document.getElementById("orderForm");
+  if (!modal || !form) return;
+
+  form.hidden = false;
+  form.reset();
+  document.getElementById("omQty").value = 1;
+  document.getElementById("omProduct").value = productName;
+  document.getElementById("omType").value = type;
+  document.getElementById("omTitle").textContent = lang === "ar" ? `طلب: ${productName}` : `Commander : ${productName}`;
+  document.getElementById("omStatus").innerHTML = "";
+  modal.hidden = false;
 }
 
-.hero-pill {
-  display: inline-block;
-  background: var(--red);
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 5px 10px;
-  border-radius: 999px;
-  margin-bottom: 10px;
+const closeOrder = document.getElementById("closeOrder");
+if (closeOrder) closeOrder.onclick = () => { document.getElementById("orderModal").hidden = true; };
+
+const orderForm = document.getElementById("orderForm");
+if (orderForm) {
+  orderForm.onsubmit = async (e) => {
+    e.preventDefault();
+    const t = I18N[lang];
+    const status = document.getElementById("omStatus");
+    const submitBtn = document.getElementById("omSubmit");
+
+    const payload = {
+      date: new Date().toISOString(),
+      type: document.getElementById("omType").value || "retail",
+      product: document.getElementById("omProduct").value,
+      name: document.getElementById("omName").value.trim(),
+      phone: document.getElementById("omPhone").value.trim(),
+      city: document.getElementById("omCity").value.trim(),
+      qty: Number(document.getElementById("omQty").value) || 1
+    };
+
+    submitBtn.disabled = true;
+    status.textContent = t.sending;
+
+    const waMsg = [
+      "Salam MOTO HASSAN, confirmation commande:",
+      `- Produit: ${payload.product}`,
+      `- Quantité: ${payload.qty}`,
+      `- Nom: ${payload.name}`,
+      `- Tél: ${payload.phone}`,
+      `- Ville: ${payload.city}`
+    ].join("\n");
+
+    try {
+      await fetch(SHEET_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+
+      orderForm.hidden = true;
+      status.innerHTML = `
+        <div class="om-success-box">
+          <div class="om-success-title">✅ ${t.orderSaved}</div>
+          <a class="btn-wa" target="_blank" rel="noopener" href="${waLink(waMsg)}">${t.confirmWa}</a>
+        </div>
+      `;
+    } catch (err) {
+      status.innerHTML = `
+        <div class="om-success-box is-error">
+          <div class="om-success-title">⚠️ ${t.sendError}</div>
+          <a class="btn-wa" target="_blank" rel="noopener" href="${waLink(waMsg)}">${t.confirmWa}</a>
+        </div>
+      `;
+    } finally {
+      submitBtn.disabled = false;
+    }
+  };
 }
 
-.hero h1 { margin: 0 0 6px; font-size: 23px; line-height: 1.15; }
-.hero p { margin: 0 0 14px; color: #d4d4d8; font-size: 13.5px; }
-
-.hero-cta {
-  display: inline-block;
-  background: #ffffff;
-  color: #111111;
-  text-decoration: none;
-  font-weight: 800;
-  font-size: 13px;
-  padding: 10px 16px;
-  border-radius: 10px;
+const langBtn = document.getElementById("langBtn");
+if (langBtn) {
+  langBtn.onclick = () => {
+    lang = lang === "fr" ? "ar" : "fr";
+    localStorage.setItem("mh_lang", lang);
+    applyLang();
+    renderCatalog();
+    renderProductPage();
+    updateCartUI();
+  };
 }
 
-.cat-bar {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 2px 14px 10px;
-}
+const cartModal = document.getElementById("cartModal");
+const backdrop = document.getElementById("backdrop");
+const drawer = document.getElementById("drawer");
+const cartFab = document.getElementById("cartFab");
+if (cartFab && cartModal) cartFab.onclick = () => { cartModal.hidden = false; };
+const closeCart = document.getElementById("closeCart");
+if (closeCart && cartModal) closeCart.onclick = () => { cartModal.hidden = true; };
 
-.cat-chip {
-  border: 1px solid var(--line);
-  background: #ffffff;
-  color: var(--ink);
-  border-radius: 999px;
-  padding: 8px 13px;
-  font-size: 12.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-}
+const menuBtn = document.getElementById("menuBtn");
+if (menuBtn && drawer && backdrop) menuBtn.onclick = () => { drawer.hidden = false; backdrop.hidden = false; };
+const closeMenu = document.getElementById("closeMenu");
+if (closeMenu && drawer && backdrop) closeMenu.onclick = () => { drawer.hidden = true; backdrop.hidden = true; };
+if (backdrop) backdrop.onclick = () => { if (drawer) drawer.hidden = true; backdrop.hidden = true; };
 
-.cat-chip.active {
-  background: #111111;
-  color: #ffffff;
-  border-color: #111111;
-}
+document.querySelectorAll("[data-cat]").forEach((el) => {
+  el.onclick = () => {
+    activeCat = el.dataset.cat;
+    document.querySelectorAll(".cat-chip").forEach((c) => c.classList.toggle("active", c.dataset.cat === activeCat));
+    if (drawer && backdrop) { drawer.hidden = true; backdrop.hidden = true; }
+    renderCatalog();
+  };
+});
 
-.catalog-wrap { padding: 4px 14px 110px; }
+const searchInput = document.getElementById("searchInput");
+if (searchInput) searchInput.oninput = (e) => { searchTerm = e.target.value; renderCatalog(); };
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
+window.addToCart = addToCart;
+window.changeQty = changeQty;
+window.openOrderModal = openOrderModal;
 
-@media (min-width: 900px) {
-  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-}
-
-.card {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 10px;
-  background: #ffffff;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.card-link {
-  text-decoration: none;
-  color: inherit;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.card-media {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  border-radius: 10px;
-  background: #ffffff;
-  overflow: hidden;
-}
-
-.card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-.brand-tag { font-size: 10px; font-weight: 800; letter-spacing: 0.7px; color: var(--muted); }
-.title { font-size: 13.5px; font-weight: 800; line-height: 1.25; min-height: 34px; }
-.price { color: var(--red); font-weight: 800; font-size: 13px; }
-
-.card-cta {
-  margin-top: auto;
-  padding-top: 4px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
-
-.card-cta .btn-cart { grid-column: 1 / -1; }
-
-.btn-red, .btn-wa, .btn-cart {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  min-height: 36px;
-  padding: 7px 6px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 11.5px;
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.btn-red { border: 0; background: var(--red); color: #ffffff; }
-.btn-red:hover { background: var(--red-dark); }
-.btn-wa { border: 0; background: #111111; color: #ffffff; }
-.btn-cart { border: 1px solid #111111; background: #ffffff; color: #111111; }
-
-.trust {
-  margin: 0 14px 100px;
-  padding: 14px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  text-align: center;
-  background: #fafafa;
-}
-
-.trust strong { display: block; font-size: 12.5px; }
-.trust span { font-size: 11.5px; color: var(--muted); }
-
-.product-page {
-  max-width: 820px;
-  margin: 16px auto 110px;
-  padding: 0 14px;
-  display: grid;
-  gap: 18px;
-}
-
-@media (min-width: 760px) {
-  .product-page { grid-template-columns: 1fr 1fr; align-items: start; }
-}
-
-.pp-img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  background: #f6f7f9;
-  border-radius: 14px;
-  padding: 10px;
-}
-
-.pp-price { font-size: 18px; margin: 8px 0 14px; }
-
-.pm-thumbs { display: flex; gap: 8px; margin-top: 10px; }
-.pm-thumbs img {
-  width: 58px; height: 58px; object-fit: contain;
-  border: 1px solid var(--line); border-radius: 8px; padding: 4px; cursor: pointer;
-}
-
-.pm-actions { display: flex; flex-direction: column; gap: 8px; }
-
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 76px;
-  transform: translateX(-50%);
-  z-index: 70;
-  background: #111111;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 9px 16px;
-  border-radius: 999px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-}
-
-.cart-fab {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 35;
-  border: 0;
-  border-radius: 999px;
-  background: var(--red);
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 13.5px;
-  padding: 12px 18px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
-  cursor: pointer;
-}
-
-html[dir="rtl"] .cart-fab { right: auto; left: 16px; }
-
-.backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 40; }
-
-.drawer {
-  position: fixed; top: 0; left: 0; bottom: 0;
-  width: min(300px, 84vw); background: #ffffff; z-index: 50;
-  padding: 16px; display: flex; flex-direction: column; gap: 8px;
-}
-
-html[dir="rtl"] .drawer { left: auto; right: 0; }
-
-.drawer-head, .cart-head {
-  display: flex; align-items: center; justify-content: space-between;
-  padding-bottom: 10px; border-bottom: 1px solid var(--line);
-}
-
-.drawer a {
-  text-decoration: none; color: var(--ink); font-weight: 700;
-  padding: 10px 12px; border-radius: 10px; background: #f6f7f9;
-}
-
-.modal {
-  position: fixed; inset: 0; z-index: 60;
-  display: flex; align-items: center; justify-content: center;
-  padding: 14px; background: rgba(0, 0, 0, 0.55);
-}
-
-.modal-card {
-  position: relative; width: min(440px, 94vw); max-height: 85vh;
-  overflow: auto; background: #ffffff; border-radius: 16px; padding: 16px;
-}
-
-.modal-close {
-  width: 34px; height: 34px; border-radius: 999px;
-  border: 1px solid var(--line); background: #ffffff; cursor: pointer;
-}
-
-.cart-items { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
-
-.cart-row {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  border: 1px solid var(--line); border-radius: 12px; padding: 10px;
-}
-
-.cart-qty { display: flex; align-items: center; gap: 6px; }
-.cart-qty button {
-  width: 28px; height: 28px; border-radius: 8px;
-  border: 1px solid var(--line); background: #f6f7f9; cursor: pointer; font-weight: 700;
-}
-
-.cart-note { font-size: 12px; color: var(--muted); margin: 8px 0 12px; }
-
-.order-form { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-.order-form input {
-  height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0 12px;
-  font-size: 16px;
-}
-
-.om-status { margin-top: 10px; min-height: 20px; font-size: 14px; color: var(--muted); }
-
-.om-success-box {
-  border: 1px solid #16a34a;
-  background: #f0fdf4;
-  color: #14532d;
-  border-radius: 12px;
-  padding: 12px;
-  text-align: center;
-}
-
-.om-success-box.is-error {
-  border-color: var(--red);
-  background: #fef2f2;
-  color: #7f1d1d;
-}
-
-.om-success-title {
-  font-weight: 800;
-  font-size: 15px;
-  margin-bottom: 8px;
-}
-
-[hidden] { display: none !important; }
+applyLang();
+renderCatalog();
+renderProductPage();
+updateCartUI();
