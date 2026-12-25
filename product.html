@@ -25,12 +25,11 @@
       <div class="brand-tag">MOTO HASSAN</div>
       <h1 id="ppTitle"></h1>
       <div id="ppPrice" class="price pp-price"></div>
-      <div class="pm-actions">
-        <button id="ppAddCart" class="btn-red" type="button">Ajouter au panier</button>
-        <a id="ppWa" class="btn-wa" target="_blank" rel="noopener" href="#">Commander WhatsApp</a>
-      </div>
+      <div id="ppActions" class="pm-actions"></div>
     </div>
   </main>
+
+  <div id="toast" class="toast" hidden></div>
 
   <button id="cartFab" class="cart-fab" type="button">
     🛒 <span data-i18n="cart">Panier</span> (<span id="cartCount">0</span>)
@@ -48,6 +47,23 @@
         <p class="cart-note" data-i18n="cartNote">Prix, disponibilité et livraison à confirmer avec le magasin.</p>
         <a id="cartWaBtn" class="btn-wa" target="_blank" rel="noopener" href="#" data-i18n="sendWa">Envoyer la commande sur WhatsApp</a>
       </div>
+    </div>
+  </div>
+
+  <div id="orderModal" class="modal" hidden>
+    <div class="modal-card">
+      <button id="closeOrder" class="modal-close" type="button" aria-label="Fermer">✕</button>
+      <h3 id="omTitle"></h3>
+      <form id="orderForm" class="order-form">
+        <input id="omProduct" type="hidden" />
+        <input id="omType" type="hidden" />
+        <input id="omName" type="text" placeholder="Nom complet" required />
+        <input id="omPhone" type="tel" placeholder="Téléphone / WhatsApp" required />
+        <input id="omCity" type="text" placeholder="Ville" required />
+        <input id="omQty" type="number" min="1" value="1" required />
+        <button id="omSubmit" class="btn-red" type="submit">Envoyer</button>
+        <div id="omStatus" class="om-status"></div>
+      </form>
     </div>
   </div>
 
