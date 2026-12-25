@@ -139,15 +139,19 @@ function updateCartUI() {
 }
 function buildActionHtml(p) {
   const t = I18N[lang];
-  const safeName = encodeURIComponent(p.name);
+  const mode = String(p.mode || "form").trim().toLowerCase();
   const waHref = waLink(`Salam MOTO HASSAN, bghit: ${p.name}`);
 
-  const primaryBtn = p.mode === "whatsapp"
+  const primaryBtn = mode === "whatsapp"
     ? `<a class="btn-wa" target="_blank" rel="noopener" href="${waHref}">${t.orderWaBtn}</a>`
-    : `<button class="btn-red" type="button" data-name="${safeName}" onclick="openOrderFromBtn(this, 'ads_form')">${t.orderFormBtn}</button>`;
+    : `<button class="btn-red" type="button" data-prod="${encodeURIComponent(p.name)}" onclick="openOrderFromBtn(this, 'ads_form')">${t.orderFormBtn}</button>`;
 
   const cartBtn = `<button class="btn-cart" type="button" onclick="addToCart('${p.id}')">🛒 ${t.addCart}</button>`;
   return `${primaryBtn}${cartBtn}`;
+}
+
+function openOrderFromBtn(el, type = "ads_form") {
+  openOrderModal(decodeURIComponent(el.dataset.prod || ""), type);
 }
 
 function openOrderFromBtn(el, type = "ads_form") {
