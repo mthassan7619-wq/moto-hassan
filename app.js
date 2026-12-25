@@ -5,7 +5,7 @@ const FALLBACK_IMG = "https://placehold.co/600x600/f5f6f8/111111?text=MOTO+HASSA
 // تحكم في كل منتج: mode: "form" (فورم + Google Sheet) أو "whatsapp" (مباشرة واتساب)
 // السلة (Ajouter au panier) كاينة في كاع المنتجات
 const PRODUCTS = [
-  { id: "p1", name: "Boîte vitesse NK 13D", nameAr: "علبة سرعات NK 13D", cat: "moteur", price: "Prix sur demande", priceNum: 0, mode: "form", img: "images/1.jpeg", gallery: ["images/1.jpeg"] },
+  { id: "p1", name: "Boîte vitesse NK 13D", nameAr: "علبة سرعات NK 13D", cat: "moteur", price: "Prix sur demande", priceNum: 0, mode: "whatsapp", img: "images/1.jpeg", gallery: ["images/1.jpeg"] },
   { id: "p2", name: "Garde-boue arrière avec feu", nameAr: "Garde-boue arrière avec feu", cat: "accessoires", price: "Prix sur demande", priceNum: 0, mode: "whatsapp", img: "images/2.jpeg", gallery: ["images/2.jpeg"] },
   { id: "p3", name: "Culbuteurs JWEB 200CC", nameAr: "روكرات JWEB 200CC", cat: "moteur", price: "Prix sur demande", priceNum: 0, mode: "form", img: "images/3.jpeg", gallery: ["images/3.jpeg"] },
   { id: "p4", name: "Vilebrequin NAKATA SYM PHONEY", nameAr: "فيلبروكان NAKATA SYM PHONEY", cat: "accessoires", price: "Prix sur demande", priceNum: 0, mode: "whatsapp", img: "images/4.jpeg", gallery: ["images/4.jpeg"] },
