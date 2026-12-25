@@ -313,3 +313,4 @@ applyLang();
 renderCatalog();
 renderProductPage();
 updateCartUI();
+window.openOrderFromBtn = openOrderFromBtn;
