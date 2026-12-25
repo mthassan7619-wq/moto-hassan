@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,53 +11,66 @@
 
   <header class="header">
     <button id="menuBtn" class="icon-btn" type="button" aria-label="Menu">☰</button>
-    <a class="brand" href="#">MOTO HASSAN</a>
+    <a class="brand" href="index.html"><span>MOTO</span><span class="brand-red">HASSAN</span></a>
     <div class="search-wrap">
       <input id="searchInput" type="search" placeholder="Recherche..." aria-label="Recherche" />
     </div>
+    <button id="langBtn" class="lang-btn" type="button">AR</button>
   </header>
 
   <div id="backdrop" class="backdrop" hidden></div>
 
   <nav id="drawer" class="drawer" hidden aria-label="Navigation">
     <div class="drawer-head">
-      <b>Menu</b>
+      <b data-i18n="menu">Menu</b>
       <button id="closeMenu" class="icon-btn" type="button" aria-label="Fermer">✕</button>
     </div>
-    <a href="#catalog" data-cat="all">Tous les produits</a>
-    <a href="#catalog" data-cat="freinage">Freinage</a>
-    <a href="#catalog" data-cat="moteur">Moteur</a>
-    <a href="#catalog" data-cat="accessoires">Accessoires</a>
+    <a href="#catalog" data-cat="all" data-i18n="allProducts">Tous les produits</a>
+    <a href="#catalog" data-cat="freinage" data-i18n="catFreinage">Freinage</a>
+    <a href="#catalog" data-cat="moteur" data-i18n="catMoteur">Moteur</a>
+    <a href="#catalog" data-cat="accessoires" data-i18n="catAccessoires">Accessoires</a>
     <hr />
-    <a href="#" id="wholesaleLink">Demi-gros / Gros</a>
+    <a href="#" id="wholesaleLink" data-i18n="wholesale">Demi-gros / Gros</a>
   </nav>
 
   <section class="hero">
     <div class="hero-pill">MOTO HASSAN • Casablanca</div>
-    <h1>Pièces &amp; Accessoires Moto</h1>
-    <p>Commande directe sur WhatsApp — Réponse rapide et stock vérifié.</p>
-    <a class="hero-cta" href="#catalog">Voir le catalogue</a>
+    <h1 data-i18n="heroTitle">Pièces &amp; Accessoires Moto</h1>
+    <p data-i18n="heroSub">Ajoutez vos pièces au panier et commandez directement sur WhatsApp.</p>
+    <a class="hero-cta" href="#catalog" data-i18n="viewCatalog">Voir le catalogue</a>
   </section>
+
+  <div id="catBar" class="cat-bar" aria-label="Catégories">
+    <button class="cat-chip active" data-cat="all" data-i18n="allProducts">Tous les produits</button>
+    <button class="cat-chip" data-cat="moteur" data-i18n="catMoteur">Moteur</button>
+    <button class="cat-chip" data-cat="freinage" data-i18n="catFreinage">Freinage</button>
+    <button class="cat-chip" data-cat="accessoires" data-i18n="catAccessoires">Accessoires</button>
+  </div>
 
   <main id="catalog" class="catalog-wrap grid"></main>
 
   <section class="trust">
-    <div><strong>Livraison rapide</strong><span>24/48h Maroc</span></div>
-    <div><strong>Paiement cash</strong><span>À la livraison</span></div>
-    <div><strong>Qualité</strong><span>MOTO HASSAN</span></div>
+    <div><strong data-i18n="trust1">Livraison rapide</strong><span>24/48h Maroc</span></div>
+    <div><strong data-i18n="trust2">Paiement cash</strong><span data-i18n="trust2Sub">À la livraison</span></div>
+    <div><strong data-i18n="trust3">Qualité</strong><span>MOTO HASSAN</span></div>
   </section>
 
-  <div id="productModal" class="modal" hidden>
-    <div class="modal-card">
-      <button id="closeProduct" class="modal-close" type="button" aria-label="Fermer">✕</button>
-      <img id="pmImg" class="pm-img" alt="" />
-      <div id="pmThumbs" class="pm-thumbs"></div>
-      <h3 id="pmTitle"></h3>
-      <div class="price-row">
-        <span id="pmPrice" class="price"></span>
-        <span id="pmOldPrice" class="old-price"></span>
+  <button id="cartFab" class="cart-fab" type="button">
+    🛒 <span data-i18n="cart">Panier</span> (<span id="cartCount">0</span>)
+  </button>
+
+  <div id="cartModal" class="modal" hidden>
+    <div class="modal-card cart-card">
+      <div class="cart-head">
+        <h3 data-i18n="cart">Panier</h3>
+        <button id="closeCart" class="modal-close" type="button" aria-label="Fermer">✕</button>
       </div>
-      <div id="pmActions" class="pm-actions"></div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div id="cartTotal">Total : 0 DH</div>
+        <p class="cart-note" data-i18n="cartNote">Prix, disponibilité et livraison à confirmer avec le magasin.</p>
+        <a id="cartWaBtn" class="btn-wa" target="_blank" rel="noopener" href="#" data-i18n="sendWa">Envoyer la commande sur WhatsApp</a>
+      </div>
     </div>
   </div>
 
