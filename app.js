@@ -6,11 +6,11 @@ const FALLBACK_IMG = "https://placehold.co/600x600/f5f6f8/111111?text=MOTO+HASSA
 // السلة (Ajouter au panier) كاينة في كاع المنتجات
 const PRODUCTS = [
   { id: "p1", name: "Boîte vitesse NK 13D", nameAr: "علبة سرعات NK 13D", cat: "moteur", price: "Prix sur demande", priceNum: 0, mode: "form", img: "images/1.jpeg", gallery: ["images/1.jpeg"] },
-  { id: "p2", name: "Bloque-Disque Alarme LK 303", nameAr: "قفل قرص إنذار LK 303", cat: "accessoires", price: "Prix sur demande", priceNum: 0, mode: "whatsapp", img: "images/2.jpeg", gallery: ["images/2.jpeg"] },
+  { id: "p2", name: "Garde-boue arrière avec feu", nameAr: "Garde-boue arrière avec feu", cat: "accessoires", price: "Prix sur demande", priceNum: 0, mode: "whatsapp", img: "images/2.jpeg", gallery: ["images/2.jpeg"] },
   { id: "p3", name: "Culbuteurs JWEB 200CC", nameAr: "روكرات JWEB 200CC", cat: "moteur", price: "Prix sur demande", priceNum: 0, mode: "form", img: "images/3.jpeg", gallery: ["images/3.jpeg"] },
-  { id: "p4", name: "Carters C50 DOCKER MAT", nameAr: "كارطير C50 DOCKER MAT", cat: "accessoires", price: "Prix sur demande", priceNum: 0, mode: "whatsapp", img: "images/4.jpeg", gallery: ["images/4.jpeg"] },
-  { id: "p5", name: "Vilebrequin NAKATA NK824", nameAr: "فيلبروكان NAKATA NK824", cat: "moteur", price: "Prix sur demande", priceNum: 0, mode: "form", img: "images/5.jpeg", gallery: ["images/5.jpeg"] },
-  { id: "p6", name: "Garde-boue arrière avec feu", nameAr: "واقي خلفي مع ضوء", cat: "accessoires", price: "Prix sur demande", priceNum: 0, mode: "whatsapp", img: "images/6.jpeg", gallery: ["images/6.jpeg", "images/7.jpeg"] }
+  { id: "p4", name: "Vilebrequin NAKATA SYM PHONEY", nameAr: "فيلبروكان NAKATA SYM PHONEY", cat: "accessoires", price: "Prix sur demande", priceNum: 0, mode: "whatsapp", img: "images/4.jpeg", gallery: ["images/4.jpeg"] },
+  { id: "p5", name: "Carters C50 DOCKER MAT", nameAr: "Carters C50 DOCKER MAT", cat: "moteur", price: "Prix sur demande", priceNum: 0, mode: "form", img: "images/5.jpeg", gallery: ["images/5.jpeg"] },
+  { id: "p6", name: "Culasse NAKATA C140", nameAr: "Culasse NAKATA C140", cat: "accessoires", price: "Prix sur demande", priceNum: 0, mode: "whatsapp", img: "images/6.jpeg", gallery: ["images/6.jpeg", "images/7.jpeg"] }
 ];
 
 const I18N = {
