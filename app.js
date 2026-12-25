@@ -137,7 +137,6 @@ function updateCartUI() {
   if (totalEl) totalEl.textContent = `${t.totalPrefix}${totalDh > 0 ? totalDh + " DH" : "Prix sur demande"}`;
   if (waBtn) waBtn.href = waLink(`Salam MOTO HASSAN, commande panier:\n${lines.join("\n")}`);
 }
-
 function buildActionHtml(p) {
   const t = I18N[lang];
   const safeName = p.name.replace(/'/g, "\\'");
