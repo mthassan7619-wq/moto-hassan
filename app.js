@@ -314,3 +314,5 @@ renderCatalog();
 renderProductPage();
 updateCartUI();
 window.openOrderFromBtn = openOrderFromBtn;
+PRODUCTS.map(p => [p.id, p.mode])
+document.querySelectorAll('.btn-wa, .btn-red').length
