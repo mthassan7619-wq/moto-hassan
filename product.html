@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Produit — MOTO HASSAN</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="topbar">Moto Hassan — Livraison partout au Maroc : 40 DH</div>
+
+  <header class="header">
+    <a class="icon-btn back-link" href="index.html" aria-label="Retour">←</a>
+    <a class="brand" href="index.html"><span>MOTO</span><span class="brand-red">HASSAN</span></a>
+    <div class="spacer"></div>
+    <button id="langBtn" class="lang-btn" type="button">AR</button>
+  </header>
+
+  <main class="product-page">
+    <div class="pp-gallery">
+      <img id="ppImg" class="pp-img" alt="" />
+      <div id="ppThumbs" class="pm-thumbs"></div>
+    </div>
+    <div class="pp-info">
+      <div class="brand-tag">MOTO HASSAN</div>
+      <h1 id="ppTitle"></h1>
+      <div id="ppPrice" class="price pp-price"></div>
+      <div class="pm-actions">
+        <button id="ppAddCart" class="btn-red" type="button">Ajouter au panier</button>
+        <a id="ppWa" class="btn-wa" target="_blank" rel="noopener" href="#">Commander WhatsApp</a>
+      </div>
+    </div>
+  </main>
+
+  <button id="cartFab" class="cart-fab" type="button">
+    🛒 <span data-i18n="cart">Panier</span> (<span id="cartCount">0</span>)
+  </button>
+
+  <div id="cartModal" class="modal" hidden>
+    <div class="modal-card cart-card">
+      <div class="cart-head">
+        <h3 data-i18n="cart">Panier</h3>
+        <button id="closeCart" class="modal-close" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div id="cartTotal">Total : 0 DH</div>
+        <p class="cart-note" data-i18n="cartNote">Prix, disponibilité et livraison à confirmer avec le magasin.</p>
+        <a id="cartWaBtn" class="btn-wa" target="_blank" rel="noopener" href="#" data-i18n="sendWa">Envoyer la commande sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
