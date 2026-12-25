@@ -139,12 +139,20 @@ function updateCartUI() {
 }
 function buildActionHtml(p) {
   const t = I18N[lang];
-  const safeName = p.name.replace(/'/g, "\\'");
+  const safeName = encodeURIComponent(p.name);
+  const waHref = waLink(`Salam MOTO HASSAN, bghit: ${p.name}`);
+
   const primaryBtn = p.mode === "whatsapp"
-    ? `<a class="btn-wa" target="_blank" rel="noopener" href="${waLink(`Salam MOTO HASSAN, bghit: ${p.name}`)}">${t.orderWaBtn}</a>`
-    : `<button class="btn-red" type="button" onclick="openOrderModal('${safeName}', 'ads_form')">${t.orderFormBtn}</button>`;
+    ? `<a class="btn-wa" target="_blank" rel="noopener" href="${waHref}">${t.orderWaBtn}</a>`
+    : `<button class="btn-red" type="button" data-name="${safeName}" onclick="openOrderFromBtn(this, 'ads_form')">${t.orderFormBtn}</button>`;
+
   const cartBtn = `<button class="btn-cart" type="button" onclick="addToCart('${p.id}')">🛒 ${t.addCart}</button>`;
   return `${primaryBtn}${cartBtn}`;
+}
+
+function openOrderFromBtn(el, type = "ads_form") {
+  const name = decodeURIComponent(el.dataset.name || "");
+  openOrderModal(name, type);
 }
 
 function renderCatalog() {
