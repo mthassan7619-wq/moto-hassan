@@ -1,9 +1,9 @@
 const WA_NUMBER = "212660540211";
 const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzk10I2pt3RfJbyNZ0wDuqdka4Xw7dFBKZ09k9BFTMcnb9ZdPWewPMdSGDNwevaLY3P5A/exec";
-const FALLBACK_IMG = "https://placehold.co/600x600/f5f6f8/111111?text=MOTO+HASSAN";
+const FALLBACK_IMG = "https://placehold.co/600x600/ffffff/111111?text=MOTO+HASSAN";
 
-// mode: "form" => opens order form + Google Sheet
-// mode: "whatsapp" => direct WhatsApp order link
+// mode: "form" => opens order modal + Google Sheet
+// mode: "whatsapp" => direct WhatsApp link
 const PRODUCTS = [
   { id: "p1", name: "BOIT VITESSE 13 D NK", nameAr: "علبة سرعات 13 D NK", cat: "moteur", price: "Prix sur demande", priceNum: 0, mode: "whatsapp", img: "images/1.jpeg", gallery: ["images/1.jpeg"] },
   { id: "p2", name: "GARDE BOU TROTT SANS SPISYAL", nameAr: "واقي خلفي بدون سبيسيال", cat: "accessoires", price: "Prix sur demande", priceNum: 0, mode: "whatsapp", img: "images/2.jpeg", gallery: ["images/2.jpeg"] },
@@ -16,11 +16,7 @@ const PRODUCTS = [
 const I18N = {
   fr: {
     langBtn: "AR",
-    menu: "Menu",
     allProducts: "Tous les produits",
-    catFreinage: "Freinage",
-    catMoteur: "Moteur",
-    catAccessoires: "Accessoires",
     orderFormBtn: "Commander (Form)",
     orderWaBtn: "Commander sur WhatsApp",
     addCart: "Ajouter au panier",
@@ -32,11 +28,7 @@ const I18N = {
   },
   ar: {
     langBtn: "FR",
-    menu: "القائمة",
     allProducts: "جميع المنتجات",
-    catFreinage: "الفرامل",
-    catMoteur: "المحرك",
-    catAccessoires: "الإكسسوارات",
     orderFormBtn: "اطلب عبر النموذج",
     orderWaBtn: "اطلب عبر واتساب",
     addCart: "أضف إلى السلة",
@@ -59,6 +51,13 @@ function waLink(text) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 }
 
+function toggleDrawer(open) {
+  const drawer = document.getElementById("cartDrawer");
+  const backdrop = document.getElementById("drawerBackdrop");
+  if (drawer) drawer.classList.toggle("open", open);
+  if (backdrop) backdrop.classList.toggle("open", open);
+}
+
 function saveCart() {
   localStorage.setItem("mh_cart", JSON.stringify(cart));
   updateCartUI();
@@ -68,21 +67,17 @@ function addToCart(productId) {
   const prod = PRODUCTS.find((p) => p.id === productId);
   if (!prod) return;
   const existing = cart.find((item) => item.id === productId);
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    cart.push({ id: prod.id, qty: 1 });
-  }
+  if (existing) existing.qty += 1;
+  else cart.push({ id: prod.id, qty: 1 });
   saveCart();
+  toggleDrawer(true);
 }
 
 function changeQty(productId, delta) {
   const idx = cart.findIndex((item) => item.id === productId);
   if (idx === -1) return;
   cart[idx].qty += delta;
-  if (cart[idx].qty <= 0) {
-    cart.splice(idx, 1);
-  }
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
   saveCart();
 }
 
@@ -167,7 +162,6 @@ function renderProductPage() {
   const p = PRODUCTS.find((item) => item.id === id) || PRODUCTS[0];
   if (!p) return;
 
-  const t = I18N[lang] || I18N.fr;
   const title = lang === "ar" && p.nameAr ? p.nameAr : p.name;
   const gallery = Array.isArray(p.gallery) && p.gallery.length ? p.gallery : [p.img || FALLBACK_IMG];
 
@@ -208,8 +202,7 @@ function updateCartUI() {
     const p = PRODUCTS.find((prod) => prod.id === item.id);
     if (!p) return "";
     const title = lang === "ar" && p.nameAr ? p.nameAr : p.name;
-    const linePrice = (p.priceNum || 0) * item.qty;
-    totalDh += linePrice;
+    totalDh += (p.priceNum || 0) * item.qty;
     lines.push(`- ${title} x${item.qty}`);
     return `
       <div class="cart-row">
@@ -227,12 +220,8 @@ function updateCartUI() {
     `;
   }).join("");
 
-  if (totalEl) {
-    totalEl.textContent = `${t.totalPrefix}${totalDh > 0 ? totalDh + " DH" : "Prix sur demande"}`;
-  }
-  if (waBtn) {
-    waBtn.href = waLink(`Salam MOTO HASSAN, commande panier:\n${lines.join("\n")}`);
-  }
+  if (totalEl) totalEl.textContent = `${t.totalPrefix}${totalDh > 0 ? totalDh + " DH" : "Prix sur demande"}`;
+  if (waBtn) waBtn.href = waLink(`Salam MOTO HASSAN, commande panier:\n${lines.join("\n")}`);
 }
 
 function bindEvents() {
@@ -250,20 +239,22 @@ function bindEvents() {
     langBtn.textContent = (I18N[lang] || I18N.fr).langBtn;
   }
 
+  document.getElementById("cartToggleBtn")?.addEventListener("click", () => toggleDrawer(true));
+  document.getElementById("cartCloseBtn")?.addEventListener("click", () => toggleDrawer(false));
+  document.getElementById("drawerBackdrop")?.addEventListener("click", () => toggleDrawer(false));
+
   document.querySelectorAll("[data-cat]").forEach((btn) => {
     btn.addEventListener("click", () => {
       activeCat = btn.dataset.cat || "all";
+      document.querySelectorAll("[data-cat]").forEach((b) => b.classList.toggle("active", b === btn));
       renderCatalog();
     });
   });
 
-  const searchInput = document.getElementById("searchInput");
-  if (searchInput) {
-    searchInput.addEventListener("input", (e) => {
-      searchTerm = e.target.value || "";
-      renderCatalog();
-    });
-  }
+  document.getElementById("searchInput")?.addEventListener("input", (e) => {
+    searchTerm = e.target.value || "";
+    renderCatalog();
+  });
 
   const orderForm = document.getElementById("orderForm");
   if (orderForm) {
