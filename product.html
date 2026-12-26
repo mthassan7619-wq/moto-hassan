@@ -1,72 +1,71 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Produit — MOTO HASSAN</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="topbar">Moto Hassan — Livraison partout au Maroc : 40 DH</div>
-
-  <header class="header">
-    <a class="icon-btn back-link" href="index.html" aria-label="Retour">←</a>
-    <a class="brand" href="index.html"><span>MOTO</span><span class="brand-red">HASSAN</span></a>
-    <div class="spacer"></div>
-    <button id="langBtn" class="lang-btn" type="button">AR</button>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">MH</span>
+        <span>MOTO HASSAN</span>
+      </a>
+      <div class="top-actions">
+        <a class="btn-ghost" href="index.html">← Retour</a>
+        <button id="langBtn" class="btn-ghost" type="button">AR</button>
+        <button id="cartToggleBtn" class="btn-cart-top" type="button">
+          🛒 <span id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main class="product-page">
-    <div class="pp-gallery">
-      <img id="ppImg" class="pp-img" alt="" />
-      <div id="ppThumbs" class="pm-thumbs"></div>
-    </div>
-    <div class="pp-info">
-      <div class="brand-tag">MOTO HASSAN</div>
-      <h1 id="ppTitle"></h1>
-      <div id="ppPrice" class="price pp-price"></div>
-      <div id="ppActions" class="pm-actions"></div>
-    </div>
+  <main class="container main-content">
+    <section id="productDetail" class="product-detail"></section>
   </main>
 
-  <div id="toast" class="toast" hidden></div>
-
-  <button id="cartFab" class="cart-fab" type="button">
-    🛒 <span data-i18n="cart">Panier</span> (<span id="cartCount">0</span>)
-  </button>
-
-  <div id="cartModal" class="modal" hidden>
-    <div class="modal-card cart-card">
-      <div class="cart-head">
-        <h3 data-i18n="cart">Panier</h3>
-        <button id="closeCart" class="modal-close" type="button" aria-label="Fermer">✕</button>
-      </div>
-      <div id="cartItems" class="cart-items"></div>
-      <div class="cart-summary">
-        <div id="cartTotal">Total : 0 DH</div>
-        <p class="cart-note" data-i18n="cartNote">Prix, disponibilité et livraison à confirmer avec le magasin.</p>
-        <a id="cartWaBtn" class="btn-wa" target="_blank" rel="noopener" href="#" data-i18n="sendWa">Envoyer la commande sur WhatsApp</a>
-      </div>
+  <aside id="cartDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <strong>Panier / السلة</strong>
+      <button id="cartCloseBtn" class="icon-btn" type="button">✕</button>
     </div>
-  </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-foot">
+      <div id="cartTotal" class="cart-total"></div>
+      <a id="cartWaBtn" class="btn-wa full-w" target="_blank" rel="noopener" href="#">Commander sur WhatsApp</a>
+    </div>
+  </aside>
+  <div id="drawerBackdrop" class="backdrop"></div>
 
-  <div id="orderModal" class="modal" hidden>
+  <div id="orderModal" class="modal" aria-hidden="true">
     <div class="modal-card">
-      <button id="closeOrder" class="modal-close" type="button" aria-label="Fermer">✕</button>
-      <h3 id="omTitle"></h3>
-      <form id="orderForm" class="order-form">
-        <input id="omProduct" type="hidden" />
-        <input id="omType" type="hidden" />
-        <input id="omName" type="text" placeholder="Nom complet" required />
-        <input id="omPhone" type="tel" placeholder="Téléphone / WhatsApp" required />
-        <input id="omCity" type="text" placeholder="Ville" required />
-        <input id="omQty" type="number" min="1" value="1" required />
-        <button id="omSubmit" class="btn-red" type="submit">Envoyer</button>
+      <div class="modal-head">
+        <strong id="omProduct"></strong>
+        <button class="icon-btn" type="button" onclick="closeOrderModal()">✕</button>
+      </div>
+      <form id="orderForm" class="modal-form">
+        <label>
+          Nom complet / الاسم
+          <input id="omName" type="text" required />
+        </label>
+        <label>
+          Téléphone / الهاتف
+          <input id="omPhone" type="tel" required />
+        </label>
+        <label>
+          Ville / المدينة
+          <input id="omCity" type="text" required />
+        </label>
+        <button class="btn-red full-w" type="submit">Envoyer / إرسال</button>
       </form>
-      <div id="omStatus" class="om-status"></div>
+      <div id="omStatus" class="status-msg"></div>
+      <div id="omConfirmWrap" class="confirm-wrap"></div>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=20261226"></script>
 </body>
 </html>
